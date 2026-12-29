@@ -73,6 +73,8 @@ Open one and change it in your browser: [Ottomarzo](https://hiberius.github.io/i
 
 ## Install
 
+Only for the version on your computer. The one [in your browser](https://hiberius.github.io/instagram-facebook-post-generator/#own) needs none of this.
+
 1. Install [Node.js](https://nodejs.org), version 22.12 or newer. You also need Chrome or Edge.
 2. Open Terminal on a Mac, or PowerShell on Windows. You find them by typing their name in the search of your computer.
 3. Paste this line and press Enter:
@@ -85,7 +87,7 @@ Open one and change it in your browser: [Ottomarzo](https://hiberius.github.io/i
 
 Next time, paste the same line: your projects are still there.
 
-Never used a terminal? [Make your posts in the browser](https://hiberius.github.io/instagram-facebook-post-generator/#own), or [write to us](mailto:christian@generationl.agency) and we set the app up with you.
+Never used a terminal? [Write to us](mailto:christian@generationl.agency) and we set the app up with you.
 
 <details>
 <summary>Install from the source code</summary>

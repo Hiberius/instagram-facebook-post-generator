@@ -71,7 +71,8 @@
 .tile.is-selected > button { outline: 4px solid var(--wax); outline-offset: 0; z-index: 2; }
 .tile.is-target > button { outline: 4px dashed var(--ink); z-index: 2; }
 .flag, .count { position: absolute; padding: 0.1875rem 0.4375rem; font-size: 0.75rem; font-weight: 600; background: var(--field); color: var(--ink); }
-.flag { left: 0; top: 0; }
+/* In the corner that posts leave empty: at the top it would hide the first words. */
+.flag { right: 0; bottom: 0; }
 .flag.is-error { background: var(--wax); color: var(--field); }
 .count { right: 0; top: 0; }
 .feed-note { max-width: 58rem; margin: 1rem auto 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.875rem; align-items: center; }
