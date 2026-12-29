@@ -3,15 +3,16 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
-import { defineConfig } from 'vite';
+import { defineConfig, normalizePath } from 'vite';
 import { ADDRESS, EXAMPLES, writeExamples } from './examples.js';
 import { QUESTIONS } from './questions.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
-const web = path.join(root, '../web/src/');
+/** Vite writes every path with forward slashes, on Windows too. */
+const web = normalizePath(path.join(root, '../web/src/'));
 
 /** The studio asks for its server and its words by these names. Here they come from this folder. */
-const REPLACED = { 'api.js': path.join(root, 'api.js'), 'strings.js': path.join(root, 'strings.js') };
+const REPLACED = { 'api.js': normalizePath(path.join(root, 'api.js')), 'strings.js': normalizePath(path.join(root, 'strings.js')) };
 const inThePage = {
   name: 'in-the-page',
   enforce: 'pre',
