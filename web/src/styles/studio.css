@@ -11,15 +11,27 @@
 
 .panel { overflow-y: auto; overscroll-behavior: contain; min-height: 0; scrollbar-width: thin; }
 .panel-brand { grid-area: brand; background: var(--sheet); border-right: 1px solid var(--line); }
-.panel-feed { grid-area: feed; padding: 1rem clamp(1rem, 2.5vw, 2.25rem) 3rem; container-type: inline-size; }
+.panel-feed { grid-area: feed; padding: 1rem clamp(1rem, 2.5vw, 2.25rem); container-type: inline-size; }
 /* The preview stays on top: what the keyboard reaches must stop below it. */
 .panel-post { scroll-padding-top: 54dvh; }
 .panel-post { grid-area: post; background: var(--sheet); border-left: 1px solid var(--line); }
 .panel-post .empty { padding: 2rem 1.25rem; font-size: var(--text); }
 
-.brand-panel section { padding: 1.125rem 1rem 1.375rem; display: grid; gap: 0.75rem; }
-.brand-panel section + section { border-top: 1px solid var(--line); }
-.brand-panel h2 { font-size: 1.0625rem; font-weight: 800; }
+.panel-title { padding: 1.125rem 1rem 0; }
+.panel-title h2 { font-size: 1.375rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1.15; }
+.panel-title p { font-size: var(--small); color: var(--quiet); margin-top: 0.1875rem; }
+.panel-feed .panel-title { padding: 0 0 1rem; }
+.panel-feed .panel-title p { color: var(--ink); }
+.panel-post .panel-title { padding: 1.125rem 1.25rem 0.125rem; }
+@media (hover: none) { .with-mouse { display: none; } }
+
+.brand-panel section, .fine { padding: 1.125rem 1rem 1.375rem; display: grid; gap: 0.75rem; }
+.brand-panel section + section, .fine { border-top: 1px solid var(--line); }
+.brand-panel h3 { font-size: 1.0625rem; font-weight: 800; }
+.fine > summary { font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 0.2em; list-style: none; justify-self: start; }
+.fine > summary::-webkit-details-marker { display: none; }
+.fine:not([open]) { padding-bottom: 1.125rem; }
+.fine[open] > :not(summary) { margin-top: 0.75rem; }
 .notes { background: var(--field); }
 .notes li { font-size: var(--small); }
 .notes li + li { margin-top: 0.625rem; }
@@ -44,13 +56,12 @@
 .photo-list li:hover .tool, .photo-list .tool:focus-visible { opacity: 1; }
 @media (hover: none) { .photo-list .tool { opacity: 1; } }
 
-.feed-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1.25rem; }
+.feed-tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; margin-bottom: 1rem; }
 .feed-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 58rem; margin-inline: auto; align-items: start; }
-/* All nine posts fit in the window, on screens where there is room. */
-/* All nine posts at once, under one row of buttons or two. */
-@media (min-width: 68.01rem) { .grid.is-profile { max-width: clamp(26rem, calc((100dvh - 13rem) * 0.75), 58rem); } }
-@media (min-width: 110rem) { .grid.is-profile { max-width: clamp(26rem, calc((100dvh - 9.5rem) * 0.75), 58rem); } }
+/* All nine posts at once with the button under them, on screens where there is room. */
+@media (min-width: 68.01rem) { .grid.is-profile, .grid.is-profile ~ .more-posts { max-width: clamp(24rem, calc((100dvh - 18.5rem) * 0.75), 58rem); } }
+@media (min-width: 110rem) { .grid.is-profile, .grid.is-profile ~ .more-posts { max-width: clamp(24rem, calc((100dvh - 15.5rem) * 0.75), 58rem); } }
 .grid.is-profile { gap: 4px; background: var(--field); padding: 4px; }
 .grid.is-profile .post-image { aspect-ratio: 3 / 4; }
 .grid[data-format=facebook] { grid-template-columns: repeat(2, 1fr); }
@@ -64,10 +75,11 @@
 .flag.is-error { background: var(--wax); color: var(--field); }
 .count { right: 0; top: 0; }
 .feed-note { max-width: 58rem; margin: 1rem auto 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.875rem; align-items: center; }
-.more-posts { display: block; width: 100%; max-width: 58rem; margin: 1rem auto 0; }
+/* One button, always in sight: under the posts, and at the bottom of the window while they scroll. */
+.more-posts { display: block; position: sticky; bottom: 0; z-index: 4; width: 100%; margin: 0.75rem auto 0; padding-block: 0.75rem; }
 .tile { scroll-margin-top: 1rem; }
 .carousels { max-width: 58rem; margin: 2.5rem auto 0; }
-.carousels h2 { font-size: 1.0625rem; font-weight: 800; margin-bottom: 0.75rem; }
+.carousels h3 { font-size: 1.0625rem; font-weight: 800; margin-bottom: 0.75rem; }
 .slides { display: flex; gap: 4px; overflow-x: auto; padding: 4px; background: var(--field); }
 .slides + .slides { margin-top: 1rem; }
 .slides .tile { flex: 0 0 9.5rem; }
@@ -114,6 +126,9 @@
   .panel { grid-area: panel; border: 0; display: none; }
   .studio[data-panel=brand] .panel-brand, .studio[data-panel=feed] .panel-feed, .studio[data-panel=post] .panel-post { display: block; }
   .brand-panel, .editor { max-width: 40rem; margin-inline: auto; }
+  /* The button above already says the name. */
+  .panel-title h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .panel-title p { margin-top: 0; }
 }
 @media (max-width: 40rem) {
   .studio-bar { flex-wrap: wrap; gap: 0.5rem 0.75rem; }

@@ -42,7 +42,7 @@ test('the export contains what was just typed', async (t) => {
   const { page, tile, editor } = await openStudio(t);
   await tile(1).click();
   await editor.getByLabel('Caption').fill('Fresh from the kiln');
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
   const dialog = page.getByRole('dialog');
   await dialog.getByLabel('Story').check();
   const [download] = await Promise.all([page.waitForEvent('download', { timeout: 20_000 }), dialog.getByRole('button', { name: 'Download ZIP' }).click()]);
@@ -75,7 +75,7 @@ test('a new carousel is exported whole, and an export never uses an old version'
   await page.locator('.slides .tile').nth(4).waitFor();
   await page.route('**/api/kits/*', (route) => (route.request().method() === 'PUT' ? route.abort() : route.continue()));
   await editor.getByLabel('Headline', { exact: true }).fill('Not saved yet');
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
   const go = page.getByRole('dialog').getByRole('button', { name: 'Download ZIP' });
   await go.click();
   await page.getByRole('dialog').getByRole('alert').waitFor();
@@ -122,7 +122,7 @@ test('nine more posts, twice: they are saved, in sight, and the ones without wor
 test('only the last nine are exported when asked', async (t) => {
   const { page } = await openStudio(t);
   await page.getByRole('button', { name: '9 more posts' }).first().click();
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
   await page.getByRole('radio', { name: 'The last 9' }).check();
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Download ZIP' }).click()]);
   const files = Object.keys(unzipSync(new Uint8Array(await readFile(await download.path()))));

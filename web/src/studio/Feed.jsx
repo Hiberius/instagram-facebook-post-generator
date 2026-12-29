@@ -26,7 +26,6 @@ export function Feed({ kit, posts, format, selected, issues, onIssues, onSelect,
 
   return (
     <>
-      <h2 className="visually-hidden">{t('feed.title')}</h2>
       <ol className={`grid ${IN_PROFILE.has(format) ? 'is-profile' : ''}`} data-format={format}>
         {groups.map(([first, ...rest], i) => tile(first, {
           slides: rest.length + 1,
@@ -43,7 +42,7 @@ export function Feed({ kit, posts, format, selected, issues, onIssues, onSelect,
       {clashes.length > 0 && <p className="feed-note"><span>{t('feed.clash')}</span><button type="button" className="link-button" onClick={onSettle}>{t('feed.settle')}</button></p>}
       {groups.some((g) => g.length > 1) && (
         <section className="carousels">
-          <h2>{t('feed.carousels')}</h2>
+          <h3>{t('feed.carousels')}</h3>
           {groups.filter((g) => g.length > 1).map((group) => <ol key={group[0].carousel.id} className="slides">{group.map((post) => tile(post))}</ol>)}
         </section>
       )}

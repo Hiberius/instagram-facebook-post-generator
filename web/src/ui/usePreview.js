@@ -24,6 +24,21 @@ const inTurn = (task, signal) => new Promise((resolve, reject) => {
   next();
 });
 
+const AGAIN = [400, 1500, 4000];
+/** On a weak connection a photo or a font can get lost: it is asked again before the post is given up. A refusal of the server is final. */
+async function insist(task, signal) {
+  for (const pause of AGAIN) {
+    try {
+      return await task();
+    } catch (error) {
+      if (signal.aborted || (error.status >= 400 && error.status < 500)) throw error;
+      await new Promise((resolve) => { setTimeout(resolve, pause); });
+      if (signal.aborted) throw error;
+    }
+  }
+  return task();
+}
+
 /** Only what changes the picture: editing a caption must not draw it again. */
 const drawn = ({ kit, post, format, width }) => {
   const { id, name, website, colors, fonts, style, logo } = kit;
@@ -45,7 +60,7 @@ export function usePreview({ kit, post, format, width, wait = false }) {
     };
     const load = async () => {
       if (known.has(key)) return show(known.get(key));
-      const result = await inTurn(() => api.render(kit.id, { kit, post, format, width }, controller.signal), controller.signal);
+      const result = await inTurn(() => insist(() => api.render(kit.id, { kit, post, format, width }, controller.signal), controller.signal), controller.signal);
       // A picture with a stand-in font is temporary: it is asked again next time.
       if (!result.issues.some((x) => x.code === 'font-offline')) known.set(key, result);
       if (known.size > KEPT) known.delete(known.keys().next().value);

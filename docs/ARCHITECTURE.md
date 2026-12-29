@@ -57,10 +57,10 @@ npm run build:live
 
 ## demo/
 
-The websites of the four invented brands. The tests read them, and the pictures in the README come from them. `scripts/make-animations.js` records the app while it works on them.
+The websites of the four invented brands. The tests read them, and the pictures in the README come from them.
 
 ## Decisions worth knowing
 
 - **Reading and deciding are separate.** `collect.js` only measures. If a website is read badly, the raw facts show whether the measure or the decision was wrong.
-- **Sample text is marked.** When a website has no sentence for a post, the post says so and the export can leave it out. Reviews are never written by the program or by AI.
+- **Sample text is marked.** When a website has no sentence for a post, the post says so and the download can leave it out. Reviews are never written by the program or by AI.
 - **No disguise.** The browser does not hide that it is automatic. If a website refuses, the person can use a screenshot.

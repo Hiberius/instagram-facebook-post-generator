@@ -55,6 +55,7 @@ test('the brand changes every post at once', async (t) => {
   const { page, saved } = await openStudio(t);
   const pictures = () => page.locator('.grid img').evaluateAll((all) => all.map((x) => x.src));
   const before = await pictures();
+  await page.getByText('Fine tuning').click();
   await page.getByRole('radio', { name: 'CAPITALS' }).check({ force: true });
   await page.waitForFunction((old) => [...document.querySelectorAll('.grid img')].every((x, i) => x.src !== old[i] && x.complete), before);
   assert.equal((await saved()).kit.style.case, 'upper');

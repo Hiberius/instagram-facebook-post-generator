@@ -4,33 +4,31 @@
 
 Paste the address of your website. It learns your colors, fonts, logo, photos and sentences, and makes posts for Instagram and Facebook that look like you: nine at once, then nine more every time you ask. It is free and runs on your computer.
 
-**[Try it in your browser](https://hiberius.github.io/instagram-facebook-post-generator/)** · [Install it](#install) · [Questions](#questions)
+## Two ways to use it
 
-<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: Paste the address of your website. It learns your colors, fonts, logo, photos and sentences. You get nine posts. Then nine more, whenever you ask."></picture></p>
+| In your browser | On your computer |
+|---|---|
+| Nothing to install. You give it a screenshot of your website and some photos, and you write the sentences. | You paste the address of your website, and it finds everything by itself. You install it once. |
+| **[Open it now](https://hiberius.github.io/instagram-facebook-post-generator/#own)** | **[Install it](#install)** |
 
-## See it work
+## How it works
 
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/paste-phone.webp"><img src="docs/images/paste.webp" width="100%" alt="The address of a website is typed, and nine Instagram posts appear in its colors and fonts"></picture></p>
+These pictures show the app on your computer. In the browser the first step is different: you give a screenshot and some photos instead of the address, because a web page cannot open another website.
 
-Prickle Street sells cactus and does not exist. We wrote its website for this demo. These are the nine posts that came out, and you can [change them in your browser](https://hiberius.github.io/instagram-facebook-post-generator/#/brand/prickle-street) without installing anything.
+### 1. Paste the address of your website
 
-## Nine posts, then nine more
+<p><picture><source media="(max-width: 767px)" srcset="docs/images/step-1-phone.webp"><img src="docs/images/step-1.webp" width="100%" alt="A field with the address ottomarzo.example, and the button Make the posts"></picture></p>
 
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/more-phone.webp"><img src="docs/images/more.webp" width="100%" alt="A click on the button adds three new rows of posts in the same style"></picture></p>
+### 2. Get nine posts, then nine more
 
-The first nine fill the part of your profile people see first. After that, one button adds nine more in the same style, and you can press it as often as you like.
+<p><picture><source media="(max-width: 767px)" srcset="docs/images/step-2-phone.webp"><img src="docs/images/step-2.webp" width="100%" alt="The website of a gelato shop, an arrow, and the nine Instagram posts made from it, with the button 9 more posts under them"></picture></p>
 
-New posts start from the sentences of your website that are still free. Then the same sentences come back in another design, next to another photo. When there is nothing left to say, the new posts have sample text, marked as such: write it yourself, or connect an AI and let it draft.
+They have your colors, fonts, logo, photos and sentences. The button under them makes nine more in the same style, as often as you like.
 
-## Your website already did the work
+<details>
+<summary>What it reads, and what happens when the sentences run out</summary>
 
-A small business usually has a decent website and an Instagram profile that seems to belong to somebody else. Design apps start from a template, so you choose the colors again, look for the font, upload the logo, and by the tenth post nothing matches.
-
-You made those choices once already. This generator reads them.
-
-<p><img src="docs/images/from-website.webp" width="100%" alt="The website of an invented gelato shop, and next to it the nine posts made from it"></p>
-
-| It learns | From |
+| It reads | How |
 |---|---|
 | Colors | The large blocks of the page give the backgrounds, buttons and links give the accent. Cookie banners do not count. |
 | Fonts | The ones named in the page. A paid font is replaced by the most similar free one until you upload yours. |
@@ -38,56 +36,56 @@ You made those choices once already. This generator reads them.
 | Photos | The photographs on up to three pages. Icons, screenshots and drawings are left out. |
 | Sentences | Headlines, short paragraphs, offers and signed reviews. A review is never invented. |
 
+New posts start from the sentences of your website that are still free. Then the same sentences come back in another design, next to another photo. When there is nothing left to say, the new posts have sample text, marked as such: write it yourself, or [let an AI draft it](#let-an-ai-write-the-words).
+
+</details>
+
+### 3. Change what you want
+
+<p><picture><source media="(max-width: 767px)" srcset="docs/images/step-3-phone.webp"><img src="docs/images/step-3.webp" width="100%" alt="Two red posts. The red becomes green, and the same two posts are green"></picture></p>
+
+Change a color, a font or the logo once, and every post follows. Click a single post to change its words, its photo or its design. Drag it to move it.
+
+<details>
+<summary>Turn a list into an Instagram carousel</summary>
+
+<br>
+
+One click on a post with a list gives a cover, a slide for each point and a closing slide.
+
+<p><picture><source media="(max-width: 767px)" srcset="docs/images/carousel-slides-phone.webp"><img src="docs/images/carousel-slides.webp" width="100%" alt="An Instagram carousel in five slides: a cover, three steps of making a cup, and a closing slide"></picture></p>
+
+</details>
+
+### 4. Download them for Instagram and Facebook
+
+<p><picture><source media="(max-width: 767px)" srcset="docs/images/step-4-phone.webp"><img src="docs/images/step-4.webp" width="100%" alt="The same post in three shapes: post, story and Facebook link"></picture></p>
+
+You get a ZIP with the images, PNG or JPG, and a text file with draft captions. Posts can be 4:5, 3:4 or square, and stories and Facebook link images have their own layout. If a text does not fit, the app tells you before you publish.
+
 ## Four shops, same generator
 
 We made up the shops. The posts are exactly what came out.
 
-<table>
-<tr><td width="50%" align="center" valign="top"><a href="https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-gelato-shop/"><img src="live/public/feeds/ottomarzo.webp" width="100%" alt="Nine Instagram posts for a gelato shop"></a><br><b>Ottomarzo</b>, gelato shop<br><a href="https://hiberius.github.io/instagram-facebook-post-generator/#/brand/ottomarzo">Change the posts</a> · <a href="https://hiberius.github.io/instagram-facebook-post-generator/sites/ottomarzo/">See its website</a></td><td width="50%" align="center" valign="top"><a href="https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-plant-shop/"><img src="live/public/feeds/prickle-street.webp" width="100%" alt="Nine Instagram posts for a plant shop"></a><br><b>Prickle Street</b>, plant shop<br><a href="https://hiberius.github.io/instagram-facebook-post-generator/#/brand/prickle-street">Change the posts</a> · <a href="https://hiberius.github.io/instagram-facebook-post-generator/sites/prickle-street/">See its website</a></td></tr>
-<tr><td width="50%" align="center" valign="top"><a href="https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-lighting-store/"><img src="live/public/feeds/half-past-dusk.webp" width="100%" alt="Nine Instagram posts for a lighting store"></a><br><b>Half Past Dusk</b>, lighting store<br><a href="https://hiberius.github.io/instagram-facebook-post-generator/#/brand/half-past-dusk">Change the posts</a> · <a href="https://hiberius.github.io/instagram-facebook-post-generator/sites/half-past-dusk/">See its website</a></td><td width="50%" align="center" valign="top"><a href="https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-ceramics-studio/"><img src="live/public/feeds/morrow-clay.webp" width="100%" alt="Nine Instagram posts for a ceramics studio"></a><br><b>Morrow Clay</b>, ceramics studio<br><a href="https://hiberius.github.io/instagram-facebook-post-generator/#/brand/morrow-clay">Change the posts</a> · <a href="https://hiberius.github.io/instagram-facebook-post-generator/sites/morrow-clay/">See its website</a></td></tr>
-</table>
+<p><picture><source media="(max-width: 767px)" srcset="docs/images/four-shops-phone.webp"><img src="docs/images/four-shops.webp" width="100%" alt="Instagram posts for four shops: gelato, plants, lamps and ceramics, three for each"></picture></p>
 
-## Change a color once
-
-Every post follows. The same goes for fonts, logo and photos, and each post has its own words, picture and design.
-
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/restyle-phone.webp"><img src="docs/images/restyle.webp" width="100%" alt="Four colors of the brand change, and all nine posts are redrawn"></picture></p>
-
-Drag the posts to change their order. If two neighbors end up with the same background, the app tells you and can fix it.
-
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/reorder-phone.webp"><img src="docs/images/reorder.webp" width="100%" alt="Two posts are dragged to a new place in the profile"></picture></p>
-
-You can go back 80 steps, and projects save themselves on your computer.
-
-## Turn a list into an Instagram carousel
-
-One click gives a cover, a slide for each point and a closing slide.
-
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/carousel-slides-phone.webp"><img src="docs/images/carousel-slides.webp" width="100%" alt="An Instagram carousel in five slides: a cover, three steps of making a cup, and a closing slide"></picture></p>
-
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/carousel-phone.webp"><img src="docs/images/carousel.webp" width="100%" alt="A post with a list becomes a carousel"></picture></p>
-
-## Feed posts, stories and Facebook images
-
-Each size gets its own layout, so a story fills the whole screen.
-
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/formats-phone.webp"><img src="docs/images/formats.webp" width="100%" alt="The same post in five sizes: Instagram 4:5 (1080 × 1350), Instagram 3:4 (1080 × 1440), square (1080 × 1080), story (1080 × 1920) and Facebook link image (1200 × 630)"></picture></p>
-
-<p><picture><source media="(max-width: 767px)" srcset="docs/images/sizes-phone.webp"><img src="docs/images/sizes.webp" width="100%" alt="The whole feed switches from posts to stories, then to Facebook images"></picture></p>
-
-You download PNG or JPG files in a ZIP, with a text file of draft captions. The app checks each image as it draws it. If a text does not fit, or is hard to read on its color, you know before you publish.
+Open one and change it in your browser: [Ottomarzo](https://hiberius.github.io/instagram-facebook-post-generator/#/brand/ottomarzo), a [gelato shop](https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-gelato-shop/); [Prickle Street](https://hiberius.github.io/instagram-facebook-post-generator/#/brand/prickle-street), a [plant shop](https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-plant-shop/); [Half Past Dusk](https://hiberius.github.io/instagram-facebook-post-generator/#/brand/half-past-dusk), a [lighting store](https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-lighting-store/); or [Morrow Clay](https://hiberius.github.io/instagram-facebook-post-generator/#/brand/morrow-clay), a [ceramics studio](https://hiberius.github.io/instagram-facebook-post-generator/instagram-posts-for-a-ceramics-studio/).
 
 ## Install
 
-You need [Node.js](https://nodejs.org) 22.12 or newer, and Chrome or Edge. Then open Terminal on a Mac, or PowerShell on Windows, and paste this line:
+1. Install [Node.js](https://nodejs.org), version 22.12 or newer. You also need Chrome or Edge.
+2. Open Terminal on a Mac, or PowerShell on Windows. You find them by typing their name in the search of your computer.
+3. Paste this line and press Enter:
 
-```bash
-npx -y https://github.com/Hiberius/instagram-facebook-post-generator/releases/download/v1.0.0/post-generator.tgz
-```
+   ```bash
+   npx -y https://github.com/Hiberius/instagram-facebook-post-generator/releases/download/v1.1.0/post-generator.tgz
+   ```
 
-The app opens in your browser. Next time, paste the same line: your projects are still there.
+4. The app opens in your browser. Paste the address of your website.
 
-Terminals are not your thing? [Make your posts in the browser](https://hiberius.github.io/instagram-facebook-post-generator/#own) from a screenshot and your photos, or [write to us](mailto:christian@generationl.agency) and we set the app up with you.
+Next time, paste the same line: your projects are still there.
+
+Never used a terminal? [Make your posts in the browser](https://hiberius.github.io/instagram-facebook-post-generator/#own), or [write to us](mailto:christian@generationl.agency) and we set the app up with you.
 
 <details>
 <summary>Install from the source code</summary>
@@ -112,7 +110,8 @@ To update, run `git pull`, `npm install` and `npm run build`. If you have neithe
 
 </details>
 
-### Without opening the app
+<details>
+<summary>Make the posts from the command line</summary>
 
 Add an address to the command, and the posts go into a folder. From the source code:
 
@@ -129,6 +128,8 @@ npm start -- yourbrand.com --posts 18 --formats portrait,story --type jpg
 | `--save` | also keeps the project, to edit it in the app |
 | `--port <number>` | port of the app (default: 4321) |
 | `--no-open` | starts the app without opening the browser |
+
+</details>
 
 ## Let an AI write the words
 

@@ -10,6 +10,7 @@ import { Editor } from './Editor.jsx';
 import { ExportDialog } from './ExportDialog.jsx';
 import { Feed } from './Feed.jsx';
 import { NewPostDialog } from './NewPostDialog.jsx';
+import { PanelTitle } from './PanelTitle.jsx';
 import { WriteDialog } from './WriteDialog.jsx';
 import { carouselFrom, copyOf, insertAfter, newPost, nextPosts } from './posts.js';
 import { useProject } from './useProject.js';
@@ -156,10 +157,10 @@ export function Studio({ id }) {
       </aside>
 
       <main className="panel panel-feed">
+        <PanelTitle name="feed">{t('panel.feed.mouse')}</PanelTitle>
         <div className="feed-tools">
           <Choice compact label={t('format')} value={format} onChange={setFormat} options={Object.keys(FORMATS).map((value) => ({ value, label: t(`format.${value}`), title: `${FORMATS[value].width} × ${FORMATS[value].height}` }))} />
           <div className="feed-actions">
-            <button type="button" className="button is-main" onClick={addMore}>{t('feed.more')}</button>
             <button type="button" className="button" onClick={() => setDialog('new')}>{t('feed.new')}</button>
             {api.writes !== false && <button type="button" className="button" onClick={() => setDialog('write')}>{t('feed.write')}</button>}
           </div>
@@ -168,10 +169,11 @@ export function Studio({ id }) {
         {fresh?.samples > 0 && posts.some((p) => p.id === fresh.first) && (
           <p className="feed-note" role="status"><span>{t('feed.moreSample', { count: fresh.samples })}</span>{api.writes !== false && <button type="button" className="link-button" onClick={() => setDialog('write')}>{t('feed.write')}</button>}</p>
         )}
-        {posts.length > 0 && <button type="button" className="button more-posts" onClick={addMore}>{t('feed.more')}</button>}
+        <button type="button" className="button is-main more-posts" onClick={addMore}>{t('feed.more')}</button>
       </main>
 
       <aside className="panel panel-post" aria-label={t('panel.post')}>
+        <PanelTitle name="post" />
         {post
           ? <Editor key={post.id} kit={kit} post={post} posts={posts} format={format} assets={assets} actions={actions} onPhotos={uploadPhotos} />
           : <p className="empty">{t('post.none')}</p>}

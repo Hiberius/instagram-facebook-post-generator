@@ -42,8 +42,8 @@ test('visitors make their own posts from a screenshot and their photos, and noth
   await page.goto(base);
   const screenshot = await page.screenshot();
   await page.getByLabel('Name of your business').fill('Corner Bakery');
-  await page.getByLabel('From a screenshot of your website').setInputFiles({ name: 'site.png', mimeType: 'image/png', buffer: screenshot });
-  assert.ok(await page.getByLabel('Or pick one').isDisabled());
+  await page.getByLabel('A screenshot of your website').setInputFiles({ name: 'site.png', mimeType: 'image/png', buffer: screenshot });
+  assert.ok(await page.getByLabel('No website? Pick your color').isDisabled());
   await page.getByLabel('Your photos').setInputFiles(PHOTOS);
   await page.getByRole('button', { name: 'Make the posts' }).click();
   await page.locator('.grid .tile img').nth(8).waitFor();
@@ -51,7 +51,7 @@ test('visitors make their own posts from a screenshot and their photos, and noth
   await page.getByRole('button', { name: '9 more posts' }).first().click();
   await page.locator('.grid .tile').nth(17).locator('img').waitFor();
   const download = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Download', exact: true }).click();
   await page.getByRole('radio', { name: 'All 18' }).check();
   await page.getByRole('button', { name: 'Download ZIP' }).click();
   assert.equal((await download).suggestedFilename(), 'corner-bakery-posts.zip');
@@ -70,4 +70,19 @@ test('a file that is not a picture is explained, and an example opens from its p
   await page.getByRole('link', { name: 'Change these posts' }).click();
   await page.locator('.grid .tile img').nth(8).waitFor();
   assert.deepEqual(problems, []);
+});
+
+test('a photo and a font that do not arrive the first time are asked again', { timeout: 60_000 }, async (t) => {
+  const { page, base } = await online(t);
+  const lost = new Set();
+  await page.route(/\.(jpg|woff2)$/, (route) => {
+    const url = route.request().url();
+    if (lost.has(url)) return route.continue();
+    lost.add(url);
+    return route.abort('connectionreset');
+  });
+  await page.goto(`${base}#/brand/ottomarzo`);
+  await page.locator('.grid .tile img').nth(8).waitFor();
+  assert.ok(lost.size > 3);
+  assert.equal(await page.locator('.post-image.is-failed').count(), 0);
 });

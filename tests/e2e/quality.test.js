@@ -24,8 +24,8 @@ test('accessibility rules hold on every screen', async (t) => {
     await page.locator('.grid .tile button').nth(n).click();
     await audit(page, `post ${n}`);
   }
-  for (const name of ['New post', 'Export', 'Write texts with AI']) {
-    await page.getByRole('button', { name }).click();
+  for (const name of ['New post', 'Download', 'Write texts with AI']) {
+    await page.getByRole('button', { name, exact: true }).click();
     await audit(page, name);
     await page.keyboard.press('Escape');
     await page.getByRole('dialog').waitFor({ state: 'detached' });
