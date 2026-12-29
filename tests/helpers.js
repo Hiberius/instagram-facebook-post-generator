@@ -11,7 +11,7 @@ import { importPhoto } from '../server/images.js';
 /** A folder that disappears when the test ends. */
 export async function temporaryFolder(t) {
   const dir = await mkdtemp(path.join(os.tmpdir(), 'ifpg-test-'));
-  t.after(() => rm(dir, { recursive: true, force: true }));
+  t.after(() => rm(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 }));
   return dir;
 }
 

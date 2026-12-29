@@ -33,11 +33,13 @@ jobs:
           node-version: ${{ matrix.node }}
           cache: npm
       - run: npm ci
-      - run: npx playwright-core install --with-deps chromium
+      # Only Linux needs system libraries: on Windows the option installs unrelated features for minutes.
+      - run: npx playwright-core install ${{ runner.os == 'Linux' && '--with-deps' || '' }} chromium
       # Ubuntu 24 blocks the user namespaces that the Chromium sandbox needs. The sandbox stays on in the tests.
       - if: runner.os == 'Linux'
         run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: npm test
+        timeout-minutes: 5
       - run: npm run build
       - run: npm run test:e2e
       - run: npm audit --omit=dev --audit-level=high

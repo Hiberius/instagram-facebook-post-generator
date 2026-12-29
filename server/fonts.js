@@ -1,12 +1,13 @@
 // Font library: bundled families, any other open font from Fontsource on request, and uploaded files.
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { GlobalFonts } from '@napi-rs/canvas';
 import { nearestWeight } from '../engine/fonts.js';
 import { ID } from '../engine/schema.js';
+import { replaceFile } from './files.js';
 import { safeFetch } from './net.js';
 
 const BUNDLED_DIR = fileURLToPath(new URL('../fonts/', import.meta.url));
@@ -55,7 +56,7 @@ export function createFontStore({ dataDir, fetcher = safeFetch }) {
   const save = async (file, content) => {
     const aside = `${file}.${randomUUID()}.tmp`;
     await writeFile(aside, content);
-    await rename(aside, file);
+    await replaceFile(aside, file);
   };
 
   /**

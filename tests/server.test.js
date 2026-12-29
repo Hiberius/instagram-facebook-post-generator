@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import { readAiConfig } from '../server/ai.js';
 import { createApp, listen, defaultDataDir } from '../server/app.js';
 import { MAX_KIT_PHOTOS, MAX_POSTS } from '../engine/schema.js';
+import { replaceFile } from '../server/files.js';
 import { SiteError } from '../server/site/reader.js';
 import { makeKit, picture, temporaryFolder } from './helpers.js';
 
@@ -278,4 +279,18 @@ test('projects are kept next to the code, or in the home folder when npx started
   assert.equal(defaultDataDir({ env: {}, code: inside, home }), path.join(home, 'instagram-facebook-post-generator'));
   assert.equal(defaultDataDir({ env: {}, code: path.join(home, 'projects', 'server', 'app.js'), home }), path.resolve('data'));
   assert.equal(defaultDataDir({ env: { IFPG_DATA: 'elsewhere' }, code: inside, home }), path.resolve('elsewhere'));
+});
+
+test('a file held by another program for a moment is replaced anyway, other errors are not hidden', async () => {
+  const failing = (code, times) => {
+    let calls = 0;
+    return { calls: () => calls, move: async () => { calls += 1; if (calls <= times) throw Object.assign(new Error(code), { code }); } };
+  };
+  const busy = failing('EPERM', 2);
+  await replaceFile('a', 'b', { move: busy.move, wait: 1 });
+  assert.equal(busy.calls(), 3);
+  await assert.rejects(replaceFile('a', 'b', { move: failing('EBUSY', 99).move, wait: 1 }), { code: 'EBUSY' });
+  const missing = failing('ENOENT', 99);
+  await assert.rejects(replaceFile('a', 'b', { move: missing.move, wait: 1 }), { code: 'ENOENT' });
+  assert.equal(missing.calls(), 1);
 });

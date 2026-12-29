@@ -1,9 +1,10 @@
 // Everything the person makes lives in one folder of plain files: data/kits/<id>/.
 import { randomUUID } from 'node:crypto';
-import { mkdir, readFile, readdir, rename, rm, unlink, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rm, unlink, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { z } from 'zod';
 import { ASSET_ID, ID, kitSchema, postsSchema } from '../engine/schema.js';
+import { replaceFile } from './files.js';
 
 const assetSchema = z.object({
   id: z.string().regex(ASSET_ID),
@@ -50,7 +51,7 @@ export function createStore(dataDir) {
     await mkdir(path.join(dir, 'assets'), { recursive: true });
     const temporary = path.join(dir, `.project-${randomUUID()}.json`);
     await writeFile(temporary, JSON.stringify(valid, null, 2));
-    await rename(temporary, path.join(dir, 'project.json'));
+    await replaceFile(temporary, path.join(dir, 'project.json'));
     return valid;
   }
 
