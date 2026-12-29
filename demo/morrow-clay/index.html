@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morrow Clay | Stoneware made in small batches</title>
+<meta name="description" content="Morrow Clay makes plates, cups and vases in stoneware. Every piece is thrown by hand and glazed in our own colors.">
+<meta property="og:site_name" content="Morrow Clay">
+<style>
+@font-face{font-family:'Bodoni Moda';font-weight:600;src:url('/fonts/bodoni-moda/latin-600.woff2')}
+@font-face{font-family:'Figtree';font-weight:400;src:url('/fonts/figtree/latin-400.woff2')}
+@font-face{font-family:'Figtree';font-weight:600;src:url('/fonts/figtree/latin-600.woff2')}
+:root{--paper:#f1f4ee;--celadon:#c9dbcd;--ink:#13211b;--cobalt:#1f3fb4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--paper);color:var(--ink);font:400 18px/1.55 Figtree,sans-serif}
+h1,h2,h3{font-family:'Bodoni Moda',serif;font-weight:600;line-height:1.04;letter-spacing:-.015em}
+h1{font-size:92px;max-width:11ch}h1 em{font-style:normal;color:var(--cobalt)}h2{font-size:60px;max-width:16ch}h3{font-size:28px;line-height:1.15}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 64px}
+.logo{display:block;width:196px;height:36px}
+nav a{color:inherit;margin-left:32px;text-decoration:none}
+section{padding:88px 64px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:32px}
+.hero p{margin:28px 0 36px;max-width:38ch;font-size:21px}
+.button{display:inline-block;background:var(--cobalt);color:#fff;padding:16px 26px;font-weight:600;text-decoration:none;border-radius:4px}
+img{display:block;width:100%;height:auto}
+.hero h2{font-size:30px;margin-top:20px}
+.how{background:var(--celadon)}
+.how ul{list-style:none;padding:0;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.how li p{margin-top:12px}
+.pieces{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px}
+.pieces h3{margin:20px 0 8px}
+.seconds{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.seconds p{margin:20px 0 28px}
+.words{background:var(--ink);color:var(--paper)}
+blockquote{font:600 40px/1.2 'Bodoni Moda',serif;max-width:22ch;margin-bottom:24px}
+footer{padding:40px 64px;font-size:15px}
+@media (max-width:760px){header{padding:20px;gap:16px}.logo{max-width:150px}nav a{margin-left:14px;font-size:15px}section{padding:52px 20px}.hero,.shelf,.pieces,.seconds,.points ul,.how ul{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding-top:12px}h1{font-size:clamp(44px,14vw,60px)}h2{font-size:38px}h3{font-size:24px}blockquote{font-size:27px}footer{padding:32px 20px}}
+@media (max-width:380px){nav a:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+<a href="/" aria-label="Morrow Clay"><svg class="logo" viewBox="0 0 196 36" role="img" aria-label="Morrow Clay logo"><path fill="#13211b" d="M2 6h30c0 14-5 24-11 24h-8C7 30 2 20 2 6Zm4 26h22v3H6z"/><text x="44" y="26" font-family="Bodoni Moda" font-weight="600" font-size="23" fill="#13211b">Morrow Clay</text></svg></a>
+<nav><a href="/">Shop</a><a href="/">Studio</a><a href="/">Visit</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><h1>Stoneware for <em>every day</em></h1><p>Plates, cups and vases thrown by hand, glazed in six colors we mix ourselves.</p><a class="button" href="/">See the pieces</a></div>
+<figure><img src="vase-and-bowl.jpg" alt="Cobalt vase and white bowl" width="1200" height="1500"><h2>One vase, no flowers needed</h2></figure>
+</section>
+<section class="how"><h2>Three weeks from clay to table</h2>
+<ul>
+<li><h3>Thrown by hand</h3><p>Each piece is shaped on the wheel, so no two are the same.</p></li>
+<li><h3>Glazed in our colors</h3><p>We mix six glazes in the studio, from cobalt to celadon.</p></li>
+<li><h3>Fired twice</h3><p>The second firing makes it safe for the oven and the dishwasher.</p></li>
+</ul></section>
+<section class="pieces">
+<article><img src="stacked-bowls.jpg" alt="Four stacked bowls" width="1200" height="1500"><h3>Bowls that stack neatly</h3><p>Four sizes, one shelf.</p></article>
+<article><img src="cobalt-cup.jpg" alt="White cup on a plate" width="1200" height="1500"><h3>The cup you will reach for</h3><p>It holds a double espresso and keeps it warm.</p></article>
+<article><h3>Made to be repaired</h3><p>If a piece chips, send it back. We fix it for the cost of the postage.</p></article>
+</section>
+<section class="seconds"><img src="three-bottles.jpg" alt="Bottles and a cup" width="1500" height="1200"><div><h2>Small flaws, 30% off</h2><p>Pieces with a small mark in the glaze, every first Saturday of the month.</p><a class="button" href="/">Plan a visit</a></div></section>
+<section class="how"><h2>Six glazes, all ours</h2><p>Cobalt, celadon, chalk, rust, ink and sand.</p></section>
+<section><h2>Open studio every Thursday</h2><p>Come and throw your first bowl. Clay and coffee are on us.</p></section>
+<section class="words" id="reviews"><h2 hidden>What customers say</h2><div class="testimonials"><blockquote>We have used the same six plates every day for four years and they still look new.<footer><cite>Nora, also invented</cite></footer></blockquote></div></section>
+</main>
+<footer>Morrow Clay is an invented brand used to test and show this project.</footer>
+</body>
+</html>

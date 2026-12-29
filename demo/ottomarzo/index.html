@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ottomarzo | Gelato made this morning</title>
+<meta name="description" content="Ottomarzo makes gelato every morning, sells it all afternoon and closes when it is finished.">
+<meta property="og:site_name" content="Ottomarzo">
+<style>
+@font-face{font-family:'Poppins';font-weight:700;src:url('/fonts/poppins/latin-700.woff2')}
+@font-face{font-family:'Poppins';font-weight:400;src:url('/fonts/poppins/latin-400.woff2')}
+@font-face{font-family:'Poppins';font-weight:600;src:url('/fonts/poppins/latin-600.woff2')}
+*{box-sizing:border-box;margin:0}
+img{display:block;width:100%;height:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 64px}
+.logo{display:block;height:44px;width:auto}
+nav a{color:inherit;margin-left:32px;text-decoration:none}
+section{padding:88px 64px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:32px}
+.hero p{margin:28px 0 36px;max-width:36ch;font-size:21px}
+.hero h2{font-size:32px;margin-top:20px}
+.button{display:inline-block;padding:16px 28px;text-decoration:none}
+.points ul{list-style:none;padding:0;margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.points li p,.offer p,.more p{margin-top:14px}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.shelf h3{margin:20px 0 8px}
+.offer .button{margin-top:28px}
+blockquote footer{padding:20px 0 0;font-size:16px;line-height:1.5}
+footer{padding:40px 64px;font-size:15px}
+body{background:#fff5ef;color:#3b1020;font:400 18px/1.55 Poppins,sans-serif;text-align:center}
+h1,h2,h3{font-weight:700;line-height:1.04;letter-spacing:-.03em;text-transform:lowercase}
+h1{font-size:88px}h1 em{font-style:normal;color:#e01e4c}h2{font-size:58px}h3{font-size:27px;line-height:1.15}
+.hero p{margin-left:auto;margin-right:auto}
+.button{background:#e01e4c;color:#fff;font-weight:600;border-radius:999px}
+img{border-radius:36px}
+.points{background:#ffd0cb}
+.offer{background:#ffd0cb}
+.words{background:#3b1020;color:#fff5ef}
+blockquote{font-weight:700;font-size:38px;line-height:1.2;letter-spacing:-.02em;max-width:24ch;margin:auto}
+@media (max-width:760px){header{padding:20px;gap:16px}.logo{max-width:150px}nav a{margin-left:14px;font-size:15px}section{padding:52px 20px}.hero,.shelf,.pieces,.seconds,.points ul,.how ul{grid-template-columns:minmax(0,1fr);gap:28px}.hero{padding-top:12px}h1{font-size:clamp(44px,14vw,60px)}h2{font-size:38px}h3{font-size:24px}blockquote{font-size:27px}footer{padding:32px 20px}}
+@media (max-width:380px){nav a:nth-child(3){display:none}}
+</style>
+</head>
+<body>
+<header>
+<a href="/" aria-label="Ottomarzo"><svg class="logo" viewBox="0 0 230 44" role="img" aria-label="Ottomarzo logo"><circle cx="22" cy="15" r="13" fill="#e01e4c"/><path fill="#e01e4c" d="M10 24h24L22 44z"/><text x="46" y="32" font-family="Poppins" font-weight="700" font-size="29" letter-spacing="-1" fill="#e01e4c">ottomarzo</text></svg></a>
+<nav><a href="/">Flavors</a><a href="/">Visit</a><a href="/">Parties</a></nav>
+</header>
+<main>
+<section class="hero">
+<div><h1>Gelato made <em>this morning</em></h1><p>Eleven flavors a day. When a tub is empty, it stays empty until tomorrow.</p><a class="button" href="/">See today’s flavors</a></div>
+<figure><img src="two-scoops.jpg" alt="Two scoops of gelato in a cone" width="1200" height="1500"><h2>This counts as lunch</h2></figure>
+</section>
+<section class="points"><h2>Three rules, no exceptions</h2>
+<ul>
+<li><h3>Made today</h3><p>We start at five. You get up later, and that is fine.</p></li>
+<li><h3>Real fruit only</h3><p>Strawberry tastes of strawberries because it is strawberries.</p></li>
+<li><h3>Closed when it runs out</h3><p>No tub sees a second day.</p></li>
+</ul></section>
+<section class="shelf">
+<article><img src="three-in-a-cup.jpg" alt="Three scoops in a paper cup" width="1200" height="1500"><h3>Can’t choose? Take three</h3><p>Pistachio, raspberry and cream get along very well.</p></article>
+<article><img src="ice-pops.jpg" alt="Six ice pops on a yellow table" width="1200" height="1500"><h3>Six reasons to walk home slowly</h3><p>Ice pops from May to September, in six flavors.</p></article>
+<article><img src="cone-line-up.jpg" alt="Four cones in a row" width="1500" height="1200"><h3>Somebody always says pistachio</h3><p>Four cones, four opinions, one napkin between them.</p></article>
+</section>
+<section class="offer"><h2>Second scoop free on Mondays</h2><p>Because Mondays need it more than the other days.</p><a class="button" href="/">Come on Monday</a></section>
+<section class="more"><h2>Yes, dogs get a cone too</h2><p>A small one, without sugar, on the house.</p></section>
+<section class="words" id="reviews"><h2 hidden>What customers say</h2><div class="testimonials"><blockquote>I walked past it for a week. On the eighth day I gave in, and now I know everybody by name.<footer><cite>Rosa, also invented</cite></footer></blockquote></div></section>
+</main>
+<footer>Ottomarzo is an invented brand used to test and show this project.</footer>
+</body>
+</html>

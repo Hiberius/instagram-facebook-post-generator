@@ -1,0 +1,64 @@
+{
+  "name": "instagram-facebook-post-generator",
+  "version": "1.0.0",
+  "description": "Open source Instagram and Facebook post generator: paste your website and get on-brand posts, carousels and stories in your own colors, fonts and photos.",
+  "keywords": [
+    "instagram-post-generator",
+    "facebook-post-generator",
+    "social-media-post-generator",
+    "instagram-carousel-generator",
+    "instagram-story-generator",
+    "brand-kit",
+    "website-to-social-posts",
+    "design-tokens",
+    "social-media-design",
+    "canva-alternative"
+  ],
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "bin": {
+    "instagram-facebook-post-generator": "cli/index.js"
+  },
+  "files": [
+    "cli",
+    "engine",
+    "server",
+    "fonts",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "start": "node cli/index.js",
+    "dev": "node scripts/dev.js",
+    "build": "vite build",
+    "build:live": "vite build --config live/vite.config.js",
+    "prepack": "npm run build",
+    "test": "node --test \"tests/*.test.js\"",
+    "test:e2e": "node --test \"tests/e2e/*.test.js\"",
+    "check": "npm test && npm run build && npm run test:e2e",
+    "setup:browser": "playwright-core install chromium",
+    "fonts": "node scripts/fetch-fonts.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "fflate": "^0.8.4",
+    "ipaddr.js": "^2.5.0",
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.4.0",
+    "axe-core": "^4.14.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.6"
+  }
+}

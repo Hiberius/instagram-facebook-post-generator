@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instagram and Facebook Post Generator: Free, Open Source</title>
+<meta name="description" content="Free post generator for Instagram and Facebook, no account and no watermark. It learns your style from your website. Try it in your browser.">
+<link rel="canonical" href="https://hiberius.github.io/instagram-facebook-post-generator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Instagram and Facebook Post Generator">
+<meta property="og:title" content="Instagram and Facebook posts, fresh from your website">
+<meta property="og:description" content="Free and open source, no account. Make your own in the browser from a screenshot and your photos.">
+<meta property="og:url" content="https://hiberius.github.io/instagram-facebook-post-generator/">
+<meta property="og:image" content="https://hiberius.github.io/instagram-facebook-post-generator/social.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A toaster pops up three finished Instagram posts. Instagram posts, fresh from your website.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#fbf1e8">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<!--structured-data-->
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<div id="studio"></div>
+<div id="page">
+<header class="top">
+  <p class="top-name">Instagram &amp; Facebook Post Generator</p>
+  <nav aria-label="Main"><a href="#own">Make yours</a><a href="#install">Install</a><a href="#questions">Questions</a><a href="https://github.com/Hiberius/instagram-facebook-post-generator">Code on GitHub</a></nav>
+</header>
+<main>
+  <section class="opening">
+    <div>
+      <h1>Your website is full of Instagram posts</h1>
+      <p class="opening-text">This free generator gets them out. It learns your colors, fonts and photos, makes nine posts for Instagram and Facebook, then nine more every time you ask. No account, no watermark. AI is optional.</p>
+      <p class="opening-text">On this page you start from a screenshot. To paste an address, <a href="#install">install the app</a>.</p>
+      <p class="opening-go"><a class="button is-main" href="#own">Make yours</a><a href="#examples">Open an example</a></p>
+    </div>
+    <img src="./toaster.webp" width="1000" height="680" fetchpriority="high" alt="A cream toaster pops up three finished Instagram posts, then three different ones">
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <h2 id="examples-title">Four shops we made up</h2>
+    <p>We wrote their websites, and the generator did the rest. Open one and change whatever you like.</p>
+    <div class="brands">
+<!--brands-->
+    </div>
+  </section>
+
+  <section class="own-section" aria-labelledby="own-title">
+    <h2 id="own-title">Make yours here</h2>
+    <form id="own">
+      <div class="own-field"><label for="own-name">Name of your business</label><input id="own-name" name="name" maxlength="80" autocomplete="organization" required></div>
+      <fieldset class="own-colors">
+        <legend>Your colors</legend>
+        <div class="own-field"><label for="own-screenshot">From a screenshot of your website</label><input id="own-screenshot" name="screenshot" type="file" accept="image/png,image/jpeg,image/webp"></div>
+        <div class="own-field own-color"><label for="own-color">Or pick one</label><input id="own-color" name="accent" type="color" value="#c5265f"></div>
+      </fieldset>
+      <div class="own-field"><label for="own-photos">Your photos, four or more is best</label><input id="own-photos" name="photos" type="file" accept="image/png,image/jpeg,image/webp" multiple></div>
+      <button class="button is-main">Make the posts</button>
+      <p id="own-problem" role="alert"></p>
+    </form>
+    <p class="own-note">You write the sentences, because a web page cannot read another website. Your pictures stay in this page: nothing is uploaded.</p>
+  </section>
+
+  <section class="source" aria-labelledby="more-title">
+    <div>
+      <h2 id="more-title">Nine at once, then nine more</h2>
+      <p>The first nine fill the part of your profile people see first. After that, one button adds nine more in the same style, and you can press it as often as you like.</p>
+      <p>New posts start from the sentences that are still free. When there is nothing left to say, they have sample text, marked as such: write it yourself, or let an AI draft it in the app.</p>
+    </div>
+    <picture><source media="(max-width: 46rem)" srcset="./more-phone.webp" width="800" height="1000"><img src="./more.webp" width="1200" height="750" loading="lazy" decoding="async" alt="A click on the button adds three new rows of posts in the same style"></picture>
+  </section>
+
+  <section class="source" aria-labelledby="source-title">
+    <div>
+      <h2 id="source-title">With the app, you paste the address</h2>
+      <p>The app opens your website in a separate browser on your computer. It works out which color is the background and which is the accent, what the fonts are, and which pictures are photographs. The sentences are the ones you already wrote.</p>
+      <p>Reviews are never invented.</p>
+    </div>
+    <img src="./from-website.webp" width="1600" height="1000" loading="lazy" decoding="async" alt="The website of an invented gelato shop next to the nine posts made from it">
+  </section>
+
+  <section aria-labelledby="sizes-title">
+    <h2 id="sizes-title">Posts, carousels and stories</h2>
+    <p>Every post can be saved for Instagram (4:5, 3:4 or square), as a story, or as a Facebook link image. Any list becomes a carousel.</p>
+    <img class="wide-picture" src="./carousel-slides.webp" width="1800" height="620" loading="lazy" decoding="async" alt="An Instagram carousel in five slides: cover, three steps of making a cup, and a closing slide">
+  </section>
+
+  <section class="install" id="install" aria-labelledby="install-title">
+    <h2 id="install-title">Install the app</h2>
+    <ol>
+      <li>Install <a href="https://nodejs.org">Node.js</a>, version 22.12 or newer. You also need Chrome or Edge.</li>
+      <li>Open Terminal on a Mac, or PowerShell on Windows, and paste this line:
+        <pre><code><!--command--></code></pre></li>
+      <li>The app opens in your browser. Next time, paste the same line: your projects are still there.</li>
+    </ol>
+    <p>Terminals are not your thing? <a href="mailto:christian@generationl.agency">Write to us</a> and we set it up with you.</p>
+  </section>
+
+  <section class="questions" id="questions" aria-labelledby="questions-title">
+    <h2 id="questions-title">Questions</h2>
+    <!--questions-->
+  </section>
+</main>
+<footer class="bottom">
+  <p>Made by <a href="https://generationl.agency">Generation L</a>, a lead generation agency in València. MIT license.</p>
+  <p>The four brands are invented, and so are their reviews. Their photos are computer graphics we made. Not affiliated with Meta: Instagram and Facebook are its trademarks.</p>
+</footer>
+</div>
+</body>
+</html>
